@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="candlelight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story — Happy Birthday (Dec 25, 2026)</title>
+  <meta
+    name="description"
+    content="A birthday love-story timeline from June 30, 2026 through every movie date, reunion, and the road to Hetauda — celebrating December 25."
+  />
+
+  <!-- Editorial & Romantic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Floating Petals / Starlight Canvas -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <!-- Celebration Confetti Canvas -->
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Header -->
+  <header class="top-nav" id="topNav">
+    <a href="#hero" class="nav-brand" aria-label="Back to top">
+      <span class="brand-heart" aria-hidden="true">&#10084;</span>
+      <span class="brand-text">Jun 30 &ndash; Dec 25</span>
+    </a>
+
+    <nav class="nav-chapters" id="navChapters" aria-label="Story chapters">
+      <!-- Populated dynamically from story-config.js -->
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        type="button"
+        class="icon-btn"
+        id="musicToggle"
+        aria-label="Play gentle birthday melody"
+        title="Play gentle birthday music box"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span class="btn-label" id="musicLabel">Melody</span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn"
+        id="themeToggle"
+        aria-label="Switch between Candlelight and Starlight themes"
+        title="Switch Candlelight / Starlight mood"
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <span class="btn-label" id="themeLabel">Starlight</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-ornament" aria-hidden="true">
+        <svg viewBox="0 0 160 28" width="160" height="28" fill="none">
+          <line x1="0" y1="14" x2="58" y2="14" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+          <path d="M80 6C82.4 3.2 87 3.8 88 7.2C89 10.6 85.4 13.8 80 18.2C74.6 13.8 71 10.6 72 7.2C73 3.8 77.6 3.2 80 6Z" fill="currentColor"/>
+          <line x1="102" y1="14" x2="160" y2="14" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <p class="hero-eyebrow" id="heroEyebrow">June 30, 2026 — Forever</p>
+
+      <h1 class="hero-title">
+        <span id="heroTitlePrefix">Happy Birthday,</span>
+        <span class="hero-name" id="heroHerName">My Love</span>
+      </h1>
+
+      <p class="hero-subtitle" id="heroSubtitle"></p>
+
+      <!-- Live Countdown to Dec 25, 2026 (switches into Birthday Celebration on Dec 25) -->
+      <div class="countdown-card" id="countdownCard">
+        <div class="countdown-header">
+          <span class="countdown-label" id="countdownLabel">Counting down to your birthday — December 25, 2026</span>
+        </div>
+
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="countdown-unit">
+            <span class="unit-num" id="cdDays">00</span>
+            <span class="unit-name">Days</span>
+          </div>
+          <span class="unit-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="unit-num" id="cdHours">00</span>
+            <span class="unit-name">Hours</span>
+          </div>
+          <span class="unit-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="unit-num" id="cdMinutes">00</span>
+            <span class="unit-name">Minutes</span>
+          </div>
+          <span class="unit-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="unit-num" id="cdSeconds">00</span>
+            <span class="unit-name">Seconds</span>
+          </div>
+        </div>
+
+        <div class="birthday-banner hidden" id="birthdayBanner">
+          <p class="birthday-banner-script">It's Finally December 25!</p>
+          <p class="birthday-banner-text">
+            Wishing the brightest, sweetest birthday to the girl who owns my heart.
+          </p>
+        </div>
+
+        <button type="button" class="preview-celebrate-btn" id="celebrateBtn">
+          <span aria-hidden="true">&#10024;</span> Celebrate Now
+        </button>
+      </div>
+
+      <a href="#numbers" class="scroll-cue" id="heroScrollCta">
+        <span>Begin Our Story</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ================= OUR STORY IN NUMBERS ================= -->
+    <section class="stats-section" id="numbers" aria-label="Our story in numbers">
+      <div class="section-inner">
+        <div class="stats-grid" id="statsGrid">
+          <!-- Populated from story-config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE 2026 CONSTELLATION CALENDAR ================= -->
+    <section class="calendar-section" id="calendar" aria-label="Our 2026 Calendar of Moments">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="section-kicker">2026 in Moments</span>
+          <h2 class="section-title">Every Day That Lit Up Our Year</h2>
+          <p class="section-desc">
+            Click any glowing date to jump straight to that memory in our timeline.
+          </p>
+        </div>
+
+        <div class="calendar-legend reveal">
+          <span class="legend-item"><i class="dot dot-origin"></i> First Talk (Jun 30)</span>
+          <span class="legend-item"><i class="dot dot-meetup"></i> Our Meetups</span>
+          <span class="legend-item"><i class="dot dot-hetauda"></i> Hetauda Trip (Dec 6)</span>
+          <span class="legend-item"><i class="dot dot-birthday"></i> Your Birthday (Dec 25)</span>
+        </div>
+
+        <div class="calendar-months reveal" id="calendarMonths">
+          <!-- 7 mini-months: June through December 2026 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MAIN STORY TIMELINE ================= -->
+    <section class="timeline-section" id="timeline" aria-label="Our Story Timeline">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Chapter by Chapter</span>
+          <h2 class="section-title">Every Step From Hello to Today</h2>
+          <p class="section-desc">
+            Scroll slowly through the days that turned a single message into my favorite love story.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper" id="timelineWrapper">
+          <!-- Scroll-linked vertical gold thread -->
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-spine-fill" id="timelineSpineFill"></div>
+          </div>
+
+          <div class="timeline-content" id="timelineContent">
+            <!-- Chapters and milestone cards rendered from story-config.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BIRTHDAY FINALE: LETTER & CANDLE WISH ================= -->
+    <section class="birthday-finale" id="birthday-finale" aria-label="Birthday Letter and Wish">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="section-kicker">December 25, 2026</span>
+          <h2 class="section-title">A Birthday Letter for You</h2>
+          <p class="section-desc">
+            Tap the wax seal to open your letter, then make a birthday wish below.
+          </p>
+        </div>
+
+        <!-- Interactive Wax-Sealed Envelope -->
+        <div class="envelope-stage reveal" id="envelopeStage">
+          <button
+            type="button"
+            class="envelope-closed"
+            id="openEnvelopeBtn"
+            aria-expanded="false"
+            aria-controls="letterPaper"
+          >
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+              <p class="envelope-to">For <span id="envelopeHerName">My Love</span></p>
+              <p class="envelope-date">December 25, 2026</p>
+            </div>
+            <div class="wax-seal" aria-hidden="true">
+              <span>&#10084;</span>
+            </div>
+            <span class="envelope-hint">Tap the seal to open</span>
+          </button>
+
+          <article class="letter-paper hidden" id="letterPaper" tabindex="-1">
+            <div class="letter-header">
+              <span class="letter-date" id="letterDate">December 25, 2026</span>
+              <span class="letter-ornament" aria-hidden="true">&#10047;</span>
+            </div>
+            <h3 class="letter-salutation" id="letterSalutation">My Dearest,</h3>
+            <div class="letter-body" id="letterBody">
+              <!-- Paragraphs populated from story-config.js -->
+            </div>
+            <div class="letter-footer">
+              <p class="letter-closing" id="letterClosing"></p>
+              <p class="letter-signature" id="letterSignature"></p>
+            </div>
+            <button type="button" class="letter-close-btn" id="closeLetterBtn">
+              Fold letter back
+            </button>
+          </article>
+        </div>
+
+        <!-- Interactive Birthday Candle Wish -->
+        <div class="wish-card reveal" id="wishCard">
+          <div class="cake-scene" id="cakeScene">
+            <button
+              type="button"
+              class="candle-btn"
+              id="candleBtn"
+              aria-label="Blow out the birthday candle and make a wish"
+            >
+              <div class="flame-wrap" id="flameWrap">
+                <div class="flame-glow"></div>
+                <div class="flame"></div>
+                <div class="smoke" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="wick"></div>
+              <div class="candle-stick"></div>
+              <div class="cake-top">
+                <span class="frosting-drip"></span>
+                <span class="frosting-drip"></span>
+                <span class="frosting-drip"></span>
+                <span class="frosting-drip"></span>
+              </div>
+              <div class="cake-base">
+                <span class="cake-date">DEC 25</span>
+              </div>
+              <div class="cake-plate"></div>
+            </button>
+          </div>
+
+          <h3 class="wish-title" id="wishTitle">Close Your Eyes &amp; Make a Wish</h3>
+          <p class="wish-text" id="wishText">
+            Tap the glowing candle to blow it out and send your birthday wish into the night sky.
+          </p>
+          <button type="button" class="relight-btn hidden" id="relightBtn">
+            Relight candle
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-script">Made with all my heart for December 25, 2026</p>
+    <p class="footer-sub">June 30, 2026 &mdash; And every chapter still to come</p>
+  </footer>
+
+  <!-- Full-Screen Photo Lightbox Gallery -->
+  <div
+    class="lightbox hidden"
+    id="photoLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Memory photo viewer"
+  >
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <button
+      type="button"
+      class="lightbox-close"
+      id="lightboxClose"
+      aria-label="Close photo viewer"
+    >
+      &times;
+    </button>
+    <button
+      type="button"
+      class="lightbox-nav lightbox-prev"
+      id="lightboxPrev"
+      aria-label="Previous photo"
+    >
+      &#8249;
+    </button>
+    <figure class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <div class="lightbox-meta">
+          <span class="lightbox-badge" id="lightboxBadge"></span>
+          <span class="lightbox-date" id="lightboxDate"></span>
+          <span class="lightbox-counter" id="lightboxCounter"></span>
+        </div>
+        <p class="lightbox-title" id="lightboxTitle"></p>
+      </figcaption>
+    </figure>
+    <button
+      type="button"
+      class="lightbox-nav lightbox-next"
+      id="lightboxNext"
+      aria-label="Next photo"
+    >
+      &#8250;
+    </button>
+  </div>
+
+  <script src="story-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
