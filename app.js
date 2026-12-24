@@ -64,6 +64,143 @@
   };
 
   // ============================================================
+  // 2B. SECRET MEMORY GATE ("What a black pp ??" -> June 30)
+  // ============================================================
+  function isJune30Answer(rawInput) {
+    if (!rawInput) return false;
+    const cleaned = String(rawInput)
+      .trim()
+      .toLowerCase()
+      .replace(/,/g, " ")
+      .replace(/\s+/g, " ");
+
+    // Match word forms: "june 30", "jun 30", "30 june", "30th june", "june 30th",
+    // "june30", "30june", optional year 2026 or 26
+    const monthFirst =
+      /^(?:june|jun)\s*[-/.]?\s*30(?:th)?(?:\s*[-/.]?\s*(?:2026|26))?$/;
+    const dayFirst =
+      /^30(?:th)?\s*(?:of\s+)?(?:june|jun)(?:\s*[-/.]?\s*(?:2026|26))?$/;
+
+    // Match numeric forms: 6/30, 06/30, 30/6, 30/06, 2026-06-30, 30-06-2026, 06-30-26, etc.
+    const numericMonthDay =
+      /^0?6\s*[-/.]\s*30(?:\s*[-/.]\s*(?:2026|26))?$/;
+    const numericDayMonth =
+      /^30\s*[-/.]\s*0?6(?:\s*[-/.]\s*(?:2026|26))?$/;
+    const numericIso = /^(?:2026|26)\s*[-/.]\s*0?6\s*[-/.]\s*30$/;
+
+    return (
+      monthFirst.test(cleaned) ||
+      dayFirst.test(cleaned) ||
+      numericMonthDay.test(cleaned) ||
+      numericDayMonth.test(cleaned) ||
+      numericIso.test(cleaned)
+    );
+  }
+
+  function initSecretGate(onUnlocked) {
+    const gate = document.getElementById("secretGate");
+    const gateCard = gate ? gate.querySelector(".gate-card") : null;
+    const form = document.getElementById("gateForm");
+    const input = document.getElementById("gateInput");
+    const feedback = document.getElementById("gateFeedback");
+    const relockBtn = document.getElementById("relockBtn");
+    const gateCfg = config.secretGate;
+
+    if (!gate || !form || !input) {
+      document.body.classList.remove("story-locked");
+      onUnlocked();
+      return;
+    }
+
+    if (gateCfg) {
+      document.getElementById("gateEyebrow").textContent = gateCfg.eyebrow;
+      document.getElementById("gateHeading").textContent = gateCfg.heading;
+      document.getElementById("gateQuestionPrefix").textContent =
+        gateCfg.questionPrefix;
+      document.getElementById("gateQuote").textContent = gateCfg.quote;
+      input.placeholder = gateCfg.placeholder;
+      document.getElementById("gateBtnText").textContent = gateCfg.buttonText;
+    }
+
+    let storyInitialized = false;
+    let wrongAttempts = 0;
+
+    function revealStory(withCelebration) {
+      document.body.classList.remove("story-locked");
+      window.scrollTo(0, 0);
+      if (!storyInitialized) {
+        storyInitialized = true;
+        onUnlocked();
+      }
+      if (withCelebration) {
+        launchCelebrationBurst(85);
+      }
+    }
+
+    // Keep unlocked during the same tab session after answering once
+    let alreadyUnlocked = false;
+    try {
+      alreadyUnlocked = sessionStorage.getItem("story-unlocked-jun30") === "1";
+    } catch (_) {}
+
+    if (alreadyUnlocked) {
+      revealStory(false);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = input.value;
+
+      if (isJune30Answer(val)) {
+        feedback.textContent =
+          (gateCfg && gateCfg.unlockedToast) ||
+          "You remembered! June 30, 2026 ♥";
+        feedback.classList.add("success");
+        try {
+          sessionStorage.setItem("story-unlocked-jun30", "1");
+        } catch (_) {}
+
+        launchCelebrationBurst(90);
+        gate.classList.add("unlocking");
+        setTimeout(() => {
+          gate.classList.remove("unlocking");
+          revealStory(false);
+        }, 700);
+      } else {
+        const hints = (gateCfg && gateCfg.hints) || [
+          "Not quite! Think back to the very first day we ever talked…",
+          "Hint: it was the last day of June!",
+        ];
+        feedback.classList.remove("success");
+        feedback.textContent = hints[Math.min(wrongAttempts, hints.length - 1)];
+        wrongAttempts++;
+
+        if (gateCard) {
+          gateCard.classList.remove("shake");
+          void gateCard.offsetWidth;
+          gateCard.classList.add("shake");
+        }
+        input.focus();
+        input.select();
+      }
+    });
+
+    if (relockBtn) {
+      relockBtn.addEventListener("click", () => {
+        try {
+          sessionStorage.removeItem("story-unlocked-jun30");
+        } catch (_) {}
+        input.value = "";
+        feedback.textContent = "";
+        feedback.classList.remove("success");
+        wrongAttempts = 0;
+        document.body.classList.add("story-locked");
+        window.scrollTo(0, 0);
+        input.focus();
+      });
+    }
+  }
+  // ============================================================
   // 3. POPULATE HERO, NAVIGATION, STATS & LETTER
   // ============================================================
   function hydrateStaticContent() {
@@ -1019,10 +1156,12 @@
   renderCalendar();
   renderTimeline();
   initLightbox();
-  initScrollEffects();
   initCountdown();
   initBirthdayInteractions();
   initThemeToggle();
   initMusicBox();
   initAmbientCanvas();
+  initSecretGate(() => {
+    initScrollEffects();
+  });
 })();

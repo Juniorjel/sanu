@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Story — Happy Birthday (Dec 25, 2026)</title>
+  <title>Happy Birthday — A Story For You (Dec 25, 2026)</title>
   <meta
     name="description"
     content="A birthday love-story timeline from June 30, 2026 through every movie date, reunion, and the road to Hetauda — celebrating December 25."
@@ -19,14 +19,54 @@
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="story-locked">
   <!-- Ambient Floating Petals / Starlight Canvas -->
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
   <!-- Celebration Confetti Canvas -->
   <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
 
-  <!-- Subtle Floating Header -->
-  <header class="top-nav" id="topNav">
+  <!-- ================= SECRET MEMORY UNLOCK GATE ================= -->
+  <section class="secret-gate" id="secretGate" aria-label="Unlock our story">
+    <div class="gate-card">
+      <div class="gate-lock-badge" aria-hidden="true">
+        <svg class="gate-lock-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+
+      <p class="gate-eyebrow" id="gateEyebrow">December 25, 2026 &bull; A Birthday Surprise</p>
+      <h1 class="gate-heading" id="gateHeading">Before You Open Our Story&hellip;</h1>
+
+      <div class="gate-question-box">
+        <p class="gate-question-label" id="gateQuestionPrefix">When did I say</p>
+        <p class="gate-quote" id="gateQuote">&ldquo;What a black pp ??&rdquo;</p>
+      </div>
+
+      <form class="gate-form" id="gateForm" novalidate>
+        <label class="sr-only" for="gateInput">Enter the date</label>
+        <input
+          type="text"
+          id="gateInput"
+          class="gate-input"
+          placeholder="Enter the date (e.g. Month Day)"
+          autocomplete="off"
+          autocapitalize="words"
+          spellcheck="false"
+          required
+        />
+        <button type="submit" class="gate-submit-btn" id="gateSubmitBtn">
+          <span id="gateBtnText">Unlock Our Story</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </form>
+
+      <p class="gate-feedback" id="gateFeedback" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Subtle Floating Header (shown after unlock) -->
+  <header class="top-nav story-gated" id="topNav">
     <a href="#hero" class="nav-brand" aria-label="Back to top">
       <span class="brand-heart" aria-hidden="true">&#10084;</span>
       <span class="brand-text">Jun 30 &ndash; Dec 25</span>
@@ -78,7 +118,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="story-gated" id="storyMain">
     <!-- ================= HERO SECTION ================= -->
     <section class="hero" id="hero">
       <div class="hero-ornament" aria-hidden="true">
@@ -297,9 +337,10 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer story-gated">
     <p class="footer-script">Made with all my heart for December 25, 2026</p>
     <p class="footer-sub">June 30, 2026 &mdash; And every chapter still to come</p>
+    <button type="button" class="relock-btn" id="relockBtn">Lock story again</button>
   </footer>
 
   <!-- Full-Screen Photo Lightbox Gallery -->
