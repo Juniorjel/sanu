@@ -1,9 +1,9 @@
 /**
  * ============================================================
  *  OUR STORY CONFIGURATION
- *  Edit names, memories, love letter, or photos here!
- *  All 36 photos from `photos/` have been matched by EXIF date
- *  with fast thumbnails in `photos/thumbs/` and full-res lightbox.
+ *  Edit names, memories, love letter, or add photo paths here!
+ *  To add a photo to any memory, put the image in the `photos/`
+ *  folder and set e.g. `photo: "photos/movie-date.jpg"`.
  * ============================================================
  */
 
@@ -21,7 +21,7 @@ window.STORY_CONFIG = {
     eyebrow: "June 30, 2026 — Forever",
     titlePrefix: "Happy Birthday,",
     subtitle:
-      "From our very first hello on a Tuesday in June, through movie dates, endless August evenings, and the road to Hetauda — every single day with you has been my favorite chapter.",
+      "From our very first What a black PP on a Tuesday in June, through movie dates, endless August evenings, and the road to Hetauda — every single day with you has been my favorite chapter.",
     scrollCta: "Begin Our Story",
   },
 
@@ -40,10 +40,10 @@ window.STORY_CONFIG = {
       detail: "And still counting every week",
     },
     {
-      value: 36,
+      value: 9,
       suffix: "",
-      label: "Captured Moments",
-      detail: "Tap any photo to view full screen",
+      label: "Dates in August Alone",
+      detail: "Our golden whirlwind month",
     },
     {
       value: 1,
@@ -117,7 +117,8 @@ window.STORY_CONFIG = {
       handwritten: "where our story started",
       icon: "message",
       featured: "origin",
-      photos: [],
+      photo: "", // e.g. "photos/june30.jpg"
+      photoCaption: "",
     },
 
     // --- CHAPTER II: AUGUST ---
@@ -133,18 +134,8 @@ window.STORY_CONFIG = {
       handwritten: "admit two — the best premiere",
       icon: "movie",
       featured: "movie",
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260809_214640.jpg",
-          full: "photos/IMG_20260809_214640.jpg",
-          time: "9:46 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260809_214728.jpg",
-          full: "photos/IMG_20260809_214728.jpg",
-          time: "9:47 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-2",
@@ -154,22 +145,12 @@ window.STORY_CONFIG = {
       weekday: "Monday",
       badge: "2nd Meetup",
       title: "Couldn't Even Wait a Day",
-      note: "Literally the very next evening. One meeting wasn't nearly enough — seeing you again less than 24 hours later proved how magnetic you are.",
+      note: "Literally the very next day. One meeting wasn't nearly enough — seeing you again less than 24 hours later proved how magnetic you are.",
       handwritten: "back-to-back day!",
       icon: "sparkle",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260810_191441.jpg",
-          full: "photos/IMG_20260810_191441.jpg",
-          time: "7:14 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260810_191508.jpg",
-          full: "photos/IMG_20260810_191508.jpg",
-          time: "7:15 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-3",
@@ -183,18 +164,8 @@ window.STORY_CONFIG = {
       handwritten: "",
       icon: "coffee",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260814_185128.jpg",
-          full: "photos/IMG_20260814_185128.jpg",
-          time: "6:51 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260814_191508.jpg",
-          full: "photos/IMG_20260814_191508.jpg",
-          time: "7:15 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-4",
@@ -208,18 +179,8 @@ window.STORY_CONFIG = {
       handwritten: "",
       icon: "sun",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260816_195140.jpg",
-          full: "photos/IMG_20260816_195140.jpg",
-          time: "7:51 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260816_195207.jpg",
-          full: "photos/IMG_20260816_195207.jpg",
-          time: "7:52 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-5",
@@ -228,23 +189,13 @@ window.STORY_CONFIG = {
       displayDate: "August 21, 2026",
       weekday: "Friday",
       badge: "5th Meetup",
-      title: "Golden Hour Meeting #5",
+      title: "Meeting #5",
       note: "Five dates in less than two weeks. By now, being next to you felt like my favorite place in the entire world.",
       handwritten: "",
       icon: "heart",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260821_174842.jpg",
-          full: "photos/IMG_20260821_174842.jpg",
-          time: "5:48 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260821_181600.jpg",
-          full: "photos/IMG_20260821_181600.jpg",
-          time: "6:16 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-6",
@@ -254,22 +205,12 @@ window.STORY_CONFIG = {
       weekday: "Saturday",
       badge: "6th Meetup",
       title: "Two Days in a Row, Again",
-      note: "Another back-to-back day together — a bright Saturday afternoon because saying goodbye on Friday always meant counting down the hours until Saturday.",
+      note: "Another back-to-back day together — because saying goodbye on Friday always meant counting down the hours until Saturday.",
       handwritten: "couldn't stay away",
       icon: "sparkle",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260822_130417.jpg",
-          full: "photos/IMG_20260822_130417.jpg",
-          time: "1:04 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260822_150353.jpg",
-          full: "photos/IMG_20260822_150353.jpg",
-          time: "3:03 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-7",
@@ -279,22 +220,12 @@ window.STORY_CONFIG = {
       weekday: "Tuesday",
       badge: "7th Meetup",
       title: "Lucky Number Seven",
-      note: "Turning an ordinary Tuesday evening into a memory worth keeping. Even the simplest moments shine when I'm sharing them with you.",
+      note: "Turning an ordinary Tuesday into a memory worth keeping. Even the simplest moments shine when I'm sharing them with you.",
       handwritten: "",
       icon: "coffee",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260825_195210.jpg",
-          full: "photos/IMG_20260825_195210.jpg",
-          time: "7:52 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260825_195214.jpg",
-          full: "photos/IMG_20260825_195214.jpg",
-          time: "7:52 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-8",
@@ -308,18 +239,8 @@ window.STORY_CONFIG = {
       handwritten: "",
       icon: "moon",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260829_174323.jpg",
-          full: "photos/IMG_20260829_174323.jpg",
-          time: "5:43 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260829_192959.jpg",
-          full: "photos/IMG_20260829_192959.jpg",
-          time: "7:29 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-9",
@@ -333,18 +254,8 @@ window.STORY_CONFIG = {
       handwritten: "9 dates in one month",
       icon: "heart",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260830_141734.jpg",
-          full: "photos/IMG_20260830_141734.jpg",
-          time: "2:17 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260830_165151.jpg",
-          full: "photos/IMG_20260830_165151.jpg",
-          time: "4:51 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
 
     // --- CHAPTER III: SEPTEMBER ---
@@ -360,18 +271,8 @@ window.STORY_CONFIG = {
       handwritten: "10th date!",
       icon: "sparkle",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260902_190337.jpg",
-          full: "photos/IMG_20260902_190337.jpg",
-          time: "7:03 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260902_190533.jpg",
-          full: "photos/IMG_20260902_190533.jpg",
-          time: "7:05 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-11",
@@ -385,18 +286,8 @@ window.STORY_CONFIG = {
       handwritten: "",
       icon: "coffee",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260903_170320.jpg",
-          full: "photos/IMG_20260903_170320.jpg",
-          time: "5:03 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260903_170453.jpg",
-          full: "photos/IMG_20260903_170453.jpg",
-          time: "5:04 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-12",
@@ -410,18 +301,8 @@ window.STORY_CONFIG = {
       handwritten: "",
       icon: "sun",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260905_153546.jpg",
-          full: "photos/IMG_20260905_153546.jpg",
-          time: "3:35 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260905_180409.jpg",
-          full: "photos/IMG_20260905_180409.jpg",
-          time: "6:04 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-13",
@@ -435,18 +316,8 @@ window.STORY_CONFIG = {
       handwritten: "13 dates in 31 days",
       icon: "heart",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20260908_165008.jpg",
-          full: "photos/IMG_20260908_165008.jpg",
-          time: "4:50 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20260908_184309.jpg",
-          full: "photos/IMG_20260908_184309.jpg",
-          time: "6:43 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
 
     // --- CHAPTER IV: AUTUMN ---
@@ -462,18 +333,8 @@ window.STORY_CONFIG = {
       handwritten: "missed you so much",
       icon: "leaf",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20261017_181153.jpg",
-          full: "photos/IMG_20261017_181153.jpg",
-          time: "6:11 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20261017_181221.jpg",
-          full: "photos/IMG_20261017_181221.jpg",
-          time: "6:12 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-15",
@@ -483,22 +344,12 @@ window.STORY_CONFIG = {
       weekday: "Sunday",
       badge: "15th Meetup",
       title: "Making Up for Lost Time",
-      note: "Bright and early the very next morning — because one day wasn't enough after missing you, and a full weekend together was just what our hearts needed.",
+      note: "Of course one day wasn't enough after missing you — a full weekend together to catch up on every laugh and story.",
       handwritten: "reunion weekend",
       icon: "sparkle",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20261018_090423.jpg",
-          full: "photos/IMG_20261018_090423.jpg",
-          time: "9:04 AM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20261018_090514.jpg",
-          full: "photos/IMG_20261018_090514.jpg",
-          time: "9:05 AM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-16",
@@ -512,18 +363,8 @@ window.STORY_CONFIG = {
       handwritten: "",
       icon: "leaf",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20261022_175552.jpg",
-          full: "photos/IMG_20261022_175552.jpg",
-          time: "5:55 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20261022_175728.jpg",
-          full: "photos/IMG_20261022_175728.jpg",
-          time: "5:57 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "meetup-17",
@@ -532,23 +373,13 @@ window.STORY_CONFIG = {
       displayDate: "November 18, 2026",
       weekday: "Wednesday",
       badge: "17th Meetup",
-      title: "November Morning Skies",
+      title: "November Skies",
       note: "Seventeen unforgettable meetups. Even as the weather grew cooler, every moment with you stayed endlessly warm.",
       handwritten: "",
       icon: "moon",
       featured: null,
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20261118_104522.jpg",
-          full: "photos/IMG_20261118_104522.jpg",
-          time: "10:45 AM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20261118_110236.jpg",
-          full: "photos/IMG_20261118_110236.jpg",
-          time: "11:02 AM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
 
     // --- CHAPTER V: HETAUDA & BEYOND ---
@@ -564,18 +395,8 @@ window.STORY_CONFIG = {
       handwritten: "every kilometer for you → Hetauda",
       icon: "road",
       featured: "hetauda",
-      photos: [
-        {
-          thumb: "photos/thumbs/IMG_20261206_162955.jpg",
-          full: "photos/IMG_20261206_162955.jpg",
-          time: "4:29 PM",
-        },
-        {
-          thumb: "photos/thumbs/IMG_20261206_163108.jpg",
-          full: "photos/IMG_20261206_163108.jpg",
-          time: "4:31 PM",
-        },
-      ],
+      photo: "",
+      photoCaption: "",
     },
     {
       id: "and-so-on",
@@ -589,7 +410,8 @@ window.STORY_CONFIG = {
       handwritten: "to be continued forever",
       icon: "infinity",
       featured: "ongoing",
-      photos: [],
+      photo: "",
+      photoCaption: "",
     },
   ],
 
@@ -598,7 +420,7 @@ window.STORY_CONFIG = {
     dateLine: "December 25, 2026",
     salutation: "My Dearest,",
     paragraphs: [
-      "Happy Birthday! As I look back at every date and photo on this page — from our very first talk on June 30, to that Sunday movie date on August 9, to the nine magical days we shared in August alone, all the way to going to Hetauda just to pick you up — I still can't believe how lucky I am that our paths crossed.",
+      "Happy Birthday! As I look back at every date on this page — from our very first talk on June 30, to that Sunday movie date on August 9, to the nine magical days we shared in August alone, all the way to going to Hetauda just to pick you up — I still can't believe how lucky I am that our paths crossed.",
       "You have turned ordinary weekdays into my favorite memories, made every wait worth it, and brought more warmth, laughter, and light into my life than I ever knew how to ask for.",
       "Today is all about celebrating you — your kindness, your smile, your strength, and every little thing that makes you so wonderfully you. May this new year of your life bring you endless joy, peace, and every dream your heart holds.",
       "Thank you for every single meetup, every conversation, and every moment we've shared so far. We're only on Chapter One — and I can't wait to write all the rest with you.",
